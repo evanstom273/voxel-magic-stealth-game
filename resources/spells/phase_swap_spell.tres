@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PhaseSwapSpell" format=3 uid="uid://c10ehiwaj8lnc"]
+
+[ext_resource type="Script" uid="uid://dft8l0nqj72k8" path="res://scripts/spells/phase_swap_spell.gd" id="1"]
+[ext_resource type="Script" uid="uid://ynga1mnug7g0" path="res://scripts/spells/spell_data.gd" id="2"]
+
+[sub_resource type="Resource" id="SpellData_phase_swap"]
+script = ExtResource("2")
+spell_id = &"phase_swap"
+display_name = "Phase Swap"
+cast_range = 8.0
+cooldown = 7.0
+fp_cost = 28.0
+target_type = 1
+effect_color = Color(0.55, 0.85, 1, 1)
+
+[resource]
+script = ExtResource("1")
+data = SubResource("SpellData_phase_swap")

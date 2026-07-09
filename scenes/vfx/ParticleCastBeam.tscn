@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://vfx_particle_cast_beam"]
+
+[ext_resource type="Script" path="res://scripts/vfx/particle_cast_beam.gd" id="1_beam"]
+
+[node name="ParticleCastBeam" type="Node3D"]
+script = ExtResource("1_beam")

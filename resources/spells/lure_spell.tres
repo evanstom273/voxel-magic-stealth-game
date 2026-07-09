@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LureSpell" format=3 uid="uid://f75j7s2dl7is"]
+
+[ext_resource type="Script" uid="uid://bgygsqa3ceoa" path="res://scripts/spells/lure_spell.gd" id="1"]
+[ext_resource type="Script" uid="uid://ynga1mnug7g0" path="res://scripts/spells/spell_data.gd" id="2"]
+
+[sub_resource type="Resource" id="SpellData_lure"]
+script = ExtResource("2")
+spell_id = &"lure"
+display_name = "Lure"
+cast_range = 20.0
+cooldown = 2.0
+fp_cost = 8.0
+effect_color = Color(0.3, 0.85, 1, 1)
+
+[resource]
+script = ExtResource("1")
+data = SubResource("SpellData_lure")

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bjmb0rkev2gv5"]
+
+[ext_resource type="Script" path="res://scripts/actors/player/wand_viewmodel.gd" id="1_wand"]
+[ext_resource type="Material" path="res://assets/materials/wand_emissive.tres" id="2_mat"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_handle"]
+top_radius = 0.015
+bottom_radius = 0.02
+height = 0.28
+
+[sub_resource type="SphereMesh" id="SphereMesh_tip"]
+radius = 0.035
+height = 0.07
+
+[node name="WandViewmodel" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0.25, -0.2, -0.45)
+script = ExtResource("1_wand")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0)
+mesh = SubResource("CylinderMesh_handle")
+surface_material_override/0 = ExtResource("2_mat")
+
+[node name="Tip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("SphereMesh_tip")
+surface_material_override/0 = ExtResource("2_mat")
+
+[node name="TipLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+light_color = Color(0.7, 0.55, 1, 1)
+light_energy = 1.4
+omni_range = 6.0
+shadow_enabled = false
+visible = false

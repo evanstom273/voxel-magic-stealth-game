@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DisarmSpell" format=3 uid="uid://pcccvjqxn3ep"]
+
+[ext_resource type="Script" uid="uid://bjjopry6urn21" path="res://scripts/spells/disarm_spell.gd" id="1"]
+[ext_resource type="Script" uid="uid://ynga1mnug7g0" path="res://scripts/spells/spell_data.gd" id="2"]
+
+[sub_resource type="Resource" id="SpellData_disarm"]
+script = ExtResource("2")
+spell_id = &"disarm"
+display_name = "Disarm"
+cooldown = 4.0
+fp_cost = 12.0
+target_type = 1
+effect_color = Color(1, 0.75, 0.2, 1)
+
+[resource]
+script = ExtResource("1")
+data = SubResource("SpellData_disarm")

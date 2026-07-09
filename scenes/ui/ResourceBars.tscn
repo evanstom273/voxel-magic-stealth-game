@@ -1,0 +1,94 @@
+[gd_scene load_steps=5 format=3 uid="uid://d02itmsnl4sgy"]
+
+[ext_resource type="Script" path="res://scripts/ui/resource_bars.gd" id="1_bars"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
+bg_color = Color(0.08, 0.08, 0.08, 0.75)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.75, 0.18, 0.15, 0.95)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fp_fill"]
+bg_color = Color(0.2, 0.45, 0.85, 0.95)
+
+[node name="ResourceBars" type="Control"]
+custom_minimum_size = Vector2(280, 96)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 280.0
+offset_bottom = 96.0
+mouse_filter = 2
+script = ExtResource("1_bars")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="HpBar" type="ProgressBar" parent="VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 20)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="FpBar" type="ProgressBar" parent="VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 20)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fp_fill")
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="Flasks" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="EstusRow" type="HBoxContainer" parent="VBox/Flasks"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="EstusIcon" type="TextureRect" parent="VBox/Flasks/EstusRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EstusCount" type="Label" parent="VBox/Flasks/EstusRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.55, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "3"
+
+[node name="AshenRow" type="HBoxContainer" parent="VBox/Flasks"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="AshenIcon" type="TextureRect" parent="VBox/Flasks/AshenRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AshenCount" type="Label" parent="VBox/Flasks/AshenRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.75, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "4"

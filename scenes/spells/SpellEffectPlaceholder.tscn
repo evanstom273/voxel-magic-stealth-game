@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://spellfxplaceholder"]
+
+[ext_resource type="Script" path="res://scripts/spells/spell_effect.gd" id="1_fx"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_fx"]
+radius = 0.35
+height = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fx"]
+albedo_color = Color(0.6, 0.3, 1, 0.85)
+emission_enabled = true
+emission = Color(0.6, 0.3, 1, 1)
+emission_energy_multiplier = 2.5
+transparency = 1
+
+[node name="SpellEffectPlaceholder" type="Node3D"]
+script = ExtResource("1_fx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_fx")
+surface_material_override/0 = SubResource("StandardMaterial3D_fx")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+light_color = Color(0.6, 0.3, 1, 1)
+light_energy = 1.6
+omni_range = 3.0
+shadow_enabled = false

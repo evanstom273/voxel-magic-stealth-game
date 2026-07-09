@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="KillingSpell" format=3 uid="uid://dbpmv1r76oymk"]
+
+[ext_resource type="Script" uid="uid://db2pyckhrw03w" path="res://scripts/spells/killing_spell.gd" id="1"]
+[ext_resource type="Script" uid="uid://ynga1mnug7g0" path="res://scripts/spells/spell_data.gd" id="2"]
+
+[sub_resource type="Resource" id="SpellData_killing"]
+script = ExtResource("2")
+spell_id = &"killing"
+display_name = "Killing"
+cast_range = 6.0
+cooldown = 6.0
+fp_cost = 35.0
+target_type = 1
+effect_color = Color(1, 0.15, 0.35, 1)
+
+[resource]
+script = ExtResource("1")
+data = SubResource("SpellData_killing")

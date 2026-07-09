@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ConcealmentSpell" format=3 uid="uid://ddjxqve3wtjqn"]
+
+[ext_resource type="Script" uid="uid://sf68xt3tds1x" path="res://scripts/spells/concealment_spell.gd" id="1"]
+[ext_resource type="Script" uid="uid://ynga1mnug7g0" path="res://scripts/spells/spell_data.gd" id="2"]
+
+[sub_resource type="Resource" id="SpellData_concealment"]
+script = ExtResource("2")
+spell_id = &"concealment"
+display_name = "Concealment"
+cast_range = 0.0
+cooldown = 8.0
+fp_cost = 15.0
+target_type = 2
+effect_color = Color(0.45, 0.45, 0.95, 0.6)
+
+[resource]
+script = ExtResource("1")
+data = SubResource("SpellData_concealment")

@@ -1,0 +1,132 @@
+[gd_scene load_steps=8 format=3 uid="uid://debughudscene01"]
+
+[ext_resource type="Script" path="res://scripts/ui/debug_hud.gd" id="1_hud"]
+[ext_resource type="PackedScene" uid="uid://dipitdqpsp58s" path="res://scenes/ui/RadarDisplay.tscn" id="2_radar"]
+[ext_resource type="PackedScene" uid="uid://do60wf0vciaxw" path="res://scenes/ui/SpellHotbar.tscn" id="3_hotbar"]
+[ext_resource type="PackedScene" uid="uid://resourcebarsscene01" path="res://scenes/ui/ResourceBars.tscn" id="4_bars"]
+[ext_resource type="PackedScene" uid="uid://stealthstatus001" path="res://scenes/ui/StealthStatus.tscn" id="5_stealth"]
+[ext_resource type="PackedScene" uid="uid://graphicssettingspanel" path="res://scenes/ui/GraphicsSettingsPanel.tscn" id="6_settings"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_status"]
+bg_color = Color(0.05, 0.05, 0.05, 0.45)
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+
+[node name="DebugHUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="Crosshair" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CrosshairRoot" type="Control" parent="Crosshair"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Horizontal" type="ColorRect" parent="Crosshair/CrosshairRoot"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 14.0
+offset_right = 27.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.85)
+
+[node name="Vertical" type="ColorRect" parent="Crosshair/CrosshairRoot"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 5.0
+offset_right = 18.0
+offset_bottom = 27.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.85)
+
+[node name="Dot" type="ColorRect" parent="Crosshair/CrosshairRoot"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 18.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.75, 0.55, 1, 0.9)
+
+[node name="RadarDisplay" parent="." instance=ExtResource("2_radar")]
+layout_mode = 1
+
+[node name="ResourceBars" parent="." instance=ExtResource("4_bars")]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 296.0
+offset_bottom = 112.0
+
+[node name="StealthStatus" parent="." instance=ExtResource("5_stealth")]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 118.0
+offset_right = 296.0
+offset_bottom = 170.0
+
+[node name="SpellHotbar" parent="." instance=ExtResource("3_hotbar")]
+layout_mode = 1
+
+[node name="SettingsButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -112.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 48.0
+grow_horizontal = 0
+text = "Settings"
+
+[node name="GraphicsSettingsPanel" parent="." instance=ExtResource("6_settings")]
+layout_mode = 1
+
+[node name="StatusPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -56.0
+offset_right = 480.0
+offset_bottom = -16.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_status")
+
+[node name="StatusLabel" type="Label" parent="StatusPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.55, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = ""

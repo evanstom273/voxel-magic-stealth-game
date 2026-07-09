@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DecoySpell" format=3 uid="uid://pdtcp0k3df0k"]
+
+[ext_resource type="Script" uid="uid://dv7pb3pwewfme" path="res://scripts/spells/decoy_spell.gd" id="1"]
+[ext_resource type="Script" uid="uid://ynga1mnug7g0" path="res://scripts/spells/spell_data.gd" id="2"]
+
+[sub_resource type="Resource" id="SpellData_decoy"]
+script = ExtResource("2")
+spell_id = &"decoy"
+display_name = "Decoy"
+cast_range = 16.0
+cooldown = 6.0
+fp_cost = 16.0
+effect_color = Color(0.45, 0.82, 1, 1)
+
+[resource]
+script = ExtResource("1")
+data = SubResource("SpellData_decoy")

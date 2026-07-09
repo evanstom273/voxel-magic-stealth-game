@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://vfx_status_aura"]
+
+[ext_resource type="Script" path="res://scripts/vfx/status_aura.gd" id="1_aura"]
+
+[node name="StatusAura" type="Node3D"]
+script = ExtResource("1_aura")

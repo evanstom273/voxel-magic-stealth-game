@@ -1,0 +1,33 @@
+---
+description: Voxel Magic Stealth MVP scope, systems, and build order
+alwaysApply: true
+---
+
+# Voxel Magic Stealth — MVP Context
+
+Full design doc: `docs/MVP_GDD.md` — read it before implementing features.
+
+## What we're building
+
+First-person greybox stealth assassination puzzle (Godot 4). Hitman-style sandbox *feeling* with spells instead of guns/gadgets/disguises. Ugly but playable POC.
+
+## MVP scope
+
+- 1 small greybox level, 1 target, 2–3 guards
+- Patrols, vision cones, LOS detection, simple guard AI states
+- Spell toolkit, mission success/failure, instant reset/retry
+- 2–5 minute runs
+
+## Out of scope (for now)
+
+Voxel art, MagicaVoxel, animation/VFX/UI polish, story, inventory, progression, large maps.
+
+## Build order
+
+1. FPS controller → 2. test level → 3. patrols → 4. vision/detection → 5. reset/failure → 6. lure → 7. paralyse → 8. target kill → 9. mission success → 10. blink/concealment/other → 11. debug UI → 12. art later
+
+## Key design rules
+
+- Killing spell **finishes** the plan; requires LOS + limited range
+- Lure is the priority spell for stealth testing
+- Modular scenes/scripts; clear systems over clever abstractions; no over-engineering

@@ -1,0 +1,221 @@
+{
+	"categories": [
+		{
+			"uuid": "c1a2b3c4-d5e6-4f70-8001-000000000001",
+			"title": "Core",
+			"color": "569eff"
+		},
+		{
+			"uuid": "c1a2b3c4-d5e6-4f70-8001-000000000002",
+			"title": "AI",
+			"color": "ff9565"
+		},
+		{
+			"uuid": "c1a2b3c4-d5e6-4f70-8001-000000000003",
+			"title": "Spells",
+			"color": "b569ff"
+		},
+		{
+			"uuid": "c1a2b3c4-d5e6-4f70-8001-000000000004",
+			"title": "Mission",
+			"color": "65ff95"
+		},
+		{
+			"uuid": "c1a2b3c4-d5e6-4f70-8001-000000000005",
+			"title": "Polish",
+			"color": "aaaaaa"
+		}
+	],
+	"stages": [
+		{
+			"uuid": "e84419e8-9683-4d3a-9ec6-592c050398a7",
+			"title": "Todo",
+			"tasks": [
+				"t1000002-0002-4000-8000-000000000002",
+				"t1000003-0003-4000-8000-000000000003",
+				"t1000004-0004-4000-8000-000000000004",
+				"t1000005-0005-4000-8000-000000000005",
+				"t1000006-0006-4000-8000-000000000006",
+				"t1000007-0007-4000-8000-000000000007",
+				"t1000008-0008-4000-8000-000000000008",
+				"t1000009-0009-4000-8000-000000000009",
+				"t1000010-0010-4000-8000-000000000010",
+				"t1000011-0011-4000-8000-000000000011",
+				"t1000012-0012-4000-8000-000000000012",
+				"t1000013-0013-4000-8000-000000000013",
+				"t1000014-0014-4000-8000-000000000014",
+				"t1000015-0015-4000-8000-000000000015"
+			]
+		},
+		{
+			"uuid": "9db8b10c-ea88-458a-9172-f88ba23aefaf",
+			"title": "Doing",
+			"tasks": []
+		},
+		{
+			"uuid": "31e0b48d-fa8f-4541-96ef-881f8afbbe08",
+			"title": "Done",
+			"tasks": [
+				"t1000000-0000-4000-8000-000000000000",
+				"t1000001-0001-4000-8000-000000000001"
+			]
+		}
+	],
+	"tasks": [
+		{
+			"uuid": "t1000000-0000-4000-8000-000000000000",
+			"title": "Project folder structure",
+			"description": "Scenes, scripts, resources, docs, and placeholder files.",
+			"category": "c1a2b3c4-d5e6-4f70-8001-000000000001",
+			"steps": [
+				{
+					"details": "Folder structure created",
+					"done": true
+				},
+				{
+					"details": "Placeholder scenes and scripts",
+					"done": true
+				},
+				{
+					"details": "Docs skeleton (GDD, MVP scope, implementation notes)",
+					"done": true
+				}
+			]
+		},
+		{
+			"uuid": "t1000001-0001-4000-8000-000000000001",
+			"title": "1. First-person player controller",
+			"description": "WASD movement, mouse look, optional jump/sprint/crouch. Player.tscn + player_controller.gd.",
+			"category": "c1a2b3c4-d5e6-4f70-8001-000000000001",
+			"steps": [
+				{
+					"details": "CharacterBody3D + camera rig",
+					"done": true
+				},
+				{
+					"details": "WASD movement",
+					"done": true
+				},
+				{
+					"details": "Mouse look",
+					"done": true
+				},
+				{
+					"details": "Jump / sprint / crouch (optional)",
+					"done": true
+				}
+			]
+		},
+		{
+			"uuid": "t1000002-0002-4000-8000-000000000002",
+			"title": "2. Basic test level",
+			"description": "Small greybox 3D level with cubes/capsules. TestLevel.tscn with floor, walls, cover.",
+			"category": "c1a2b3c4-d5e6-4f70-8001-000000000001",
+			"steps": []
+		},
+		{
+			"uuid": "t1000003-0003-4000-8000-000000000003",
+			"title": "3. Guard patrol routes",
+			"description": "2–3 guards following simple waypoint paths. guard_patrol.gd + Guard.tscn.",
+			"category": "c1a2b3c4-d5e6-4f70-8001-000000000002",
+			"steps": []
+		},
+		{
+			"uuid": "t1000004-0004-4000-8000-000000000004",
+			"title": "4. Guard vision / detection",
+			"description": "Vision cones, line-of-sight checks, suspicious/alerted states. guard_vision.gd + vision_cone.gd.",
+			"category": "c1a2b3c4-d5e6-4f70-8001-000000000002",
+			"steps": []
+		},
+		{
+			"uuid": "t1000005-0005-4000-8000-000000000005",
+			"title": "5. Mission reset / failure",
+			"description": "Detection triggers failure. Instant reset key. mission_manager.gd + game_manager.gd.",
+			"category": "c1a2b3c4-d5e6-4f70-8001-000000000004",
+			"steps": []
+		},
+		{
+			"uuid": "t1000006-0006-4000-8000-000000000006",
+			"title": "6. Lure spell",
+			"description": "Distraction at target position. Guards investigate. Priority spell for stealth testing.",
+			"category": "c1a2b3c4-d5e6-4f70-8001-000000000003",
+			"steps": []
+		},
+		{
+			"uuid": "t1000007-0007-4000-8000-000000000007",
+			"title": "7. Paralyse spell",
+			"description": "Temporarily freeze an NPC in place. Disabled/paralysed guard state.",
+			"category": "c1a2b3c4-d5e6-4f70-8001-000000000003",
+			"steps": []
+		},
+		{
+			"uuid": "t1000008-0008-4000-8000-000000000008",
+			"title": "8. Target elimination",
+			"description": "Killing spell — LOS + limited range. Finishes the plan, does not replace it. Target.tscn.",
+			"category": "c1a2b3c4-d5e6-4f70-8001-000000000003",
+			"steps": []
+		},
+		{
+			"uuid": "t1000009-0009-4000-8000-000000000009",
+			"title": "9. Mission success",
+			"description": "Target eliminated = mission complete. Success state + fast retry loop.",
+			"category": "c1a2b3c4-d5e6-4f70-8001-000000000004",
+			"steps": []
+		},
+		{
+			"uuid": "t1000010-0010-4000-8000-000000000010",
+			"title": "10. Blink spell",
+			"description": "Short-range teleport to valid position. No wall clipping.",
+			"category": "c1a2b3c4-d5e6-4f70-8001-000000000003",
+			"steps": []
+		},
+		{
+			"uuid": "t1000011-0011-4000-8000-000000000011",
+			"title": "11. Concealment spell",
+			"description": "Briefly reduce/disable detection. Clear debug feedback.",
+			"category": "c1a2b3c4-d5e6-4f70-8001-000000000003",
+			"steps": []
+		},
+		{
+			"uuid": "t1000012-0012-4000-8000-000000000012",
+			"title": "12. Disarm spell",
+			"description": "Force armed guard to drop weapon. Unarmed state + placeholder prop.",
+			"category": "c1a2b3c4-d5e6-4f70-8001-000000000003",
+			"steps": []
+		},
+		{
+			"uuid": "t1000013-0013-4000-8000-000000000013",
+			"title": "13. Light / torch spell",
+			"description": "Player light toggle or short-lived light object.",
+			"category": "c1a2b3c4-d5e6-4f70-8001-000000000003",
+			"steps": []
+		},
+		{
+			"uuid": "t1000014-0014-4000-8000-000000000014",
+			"title": "14. Debug HUD / feedback",
+			"description": "Guard states, detection indicators, mission status. DebugHUD.tscn + debug_hud.gd.",
+			"category": "c1a2b3c4-d5e6-4f70-8001-000000000005",
+			"steps": []
+		},
+		{
+			"uuid": "t1000015-0015-4000-8000-000000000015",
+			"title": "15. Voxel art & animation",
+			"description": "MagicaVoxel imports, animations, visual polish. Post-MVP.",
+			"category": "c1a2b3c4-d5e6-4f70-8001-000000000005",
+			"steps": []
+		}
+	],
+	"layout": {
+		"columns": [
+			[
+				"e84419e8-9683-4d3a-9ec6-592c050398a7"
+			],
+			[
+				"9db8b10c-ea88-458a-9172-f88ba23aefaf"
+			],
+			[
+				"31e0b48d-fa8f-4541-96ef-881f8afbbe08"
+			]
+		]
+	}
+}

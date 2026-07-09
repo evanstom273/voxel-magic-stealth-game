@@ -1,0 +1,435 @@
+[gd_scene format=3 uid="uid://cqnblxhqi6ntx"]
+
+[ext_resource type="Material" uid="uid://cxei1ugbnqkws" path="res://prototype_textures/materials/black_material.tres" id="1_rpivj"]
+[ext_resource type="PackedScene" uid="uid://dmxbnkxkkl247" path="res://scenes/actors/player/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://ctpb76u5fns6k" path="res://scenes/actors/guards/Guard.tscn" id="3_guard"]
+[ext_resource type="PackedScene" path="res://scenes/actors/targets/Target.tscn" id="4_target"]
+[ext_resource type="PackedScene" uid="uid://dp8d2q4j06orc" path="res://scenes/ui/DebugHUD.tscn" id="5_hud"]
+[ext_resource type="PackedScene" uid="uid://dyireg81th4tg" path="res://scenes/actors/guards/GuardZone.tscn" id="6_zone"]
+[ext_resource type="Script" path="res://scripts/stealth/visibility_zone.gd" id="7_viszone"]
+[ext_resource type="PackedScene" path="res://scenes/props/ExtinguishableTorch.tscn" id="8_torch"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rpivj"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_5vorh"]
+sky_material = SubResource("ProceduralSkyMaterial_rpivj")
+
+[sub_resource type="Environment" id="Environment_ym0si"]
+background_mode = 2
+sky = SubResource("Sky_5vorh")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spawn"]
+albedo_color = Color(0.22, 0.72, 0.32, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_target"]
+albedo_color = Color(0.88, 0.22, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ramp"]
+albedo_color = Color(0.28, 0.55, 0.82, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stairs"]
+albedo_color = Color(0.72, 0.58, 0.28, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_darkzone"]
+transparency = 1
+albedo_color = Color(0.08, 0.1, 0.18, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_brightzone"]
+transparency = 1
+albedo_color = Color(0.95, 0.9, 0.55, 0.12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dark"]
+size = Vector3(7, 3, 6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dark"]
+size = Vector3(7, 0.05, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bright_spawn"]
+size = Vector3(8, 3, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bright_spawn"]
+size = Vector3(8, 0.05, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bright_lookout"]
+size = Vector3(5, 3, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bright_lookout"]
+size = Vector3(5, 0.05, 4)
+
+[node name="TestLevel" type="Node3D" unique_id=1035347650]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1817569113 groups=["world_environment"]]
+environment = SubResource("Environment_ym0si")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1394615227 groups=["main_sun"]]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="LevelGeometry" type="Node3D" parent="." unique_id=1982736451]
+
+[node name="Floor" type="CSGBox3D" parent="LevelGeometry" unique_id=1683893141]
+material_override = ExtResource("1_rpivj")
+use_collision = true
+size = Vector3(24, 1, 24)
+
+[node name="ZoneMarkers" type="Node3D" parent="LevelGeometry" unique_id=1748293012]
+
+[node name="SpawnPad" type="CSGBox3D" parent="LevelGeometry/ZoneMarkers" unique_id=1847293013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 8)
+material_override = SubResource("StandardMaterial3D_spawn")
+size = Vector3(6, 0.02, 4)
+
+[node name="TargetPad" type="CSGBox3D" parent="LevelGeometry/ZoneMarkers" unique_id=1947293014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, -9.5)
+material_override = SubResource("StandardMaterial3D_target")
+size = Vector3(5, 0.02, 3)
+
+[node name="Perimeter" type="Node3D" parent="LevelGeometry" unique_id=2048293015]
+
+[node name="WallNorth" type="CSGBox3D" parent="LevelGeometry/Perimeter" unique_id=-2146674280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -11.75)
+material_override = ExtResource("1_rpivj")
+use_collision = true
+size = Vector3(24, 3, 0.5)
+
+[node name="WallSouth" type="CSGBox3D" parent="LevelGeometry/Perimeter" unique_id=-2046674279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 11.75)
+material_override = ExtResource("1_rpivj")
+use_collision = true
+size = Vector3(24, 3, 0.5)
+
+[node name="WallEast" type="CSGBox3D" parent="LevelGeometry/Perimeter" unique_id=-1946674278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.75, 1.5, 0)
+material_override = ExtResource("1_rpivj")
+use_collision = true
+size = Vector3(0.5, 3, 24)
+
+[node name="WallWest" type="CSGBox3D" parent="LevelGeometry/Perimeter" unique_id=-1846674277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.75, 1.5, 0)
+material_override = ExtResource("1_rpivj")
+use_collision = true
+size = Vector3(0.5, 3, 24)
+
+[node name="Cover" type="Node3D" parent="LevelGeometry" unique_id=-1746674276]
+
+[node name="CoverWall" type="CSGBox3D" parent="LevelGeometry/Cover" unique_id=1834331427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -4)
+material_override = ExtResource("1_rpivj")
+use_collision = true
+size = Vector3(10, 2.5, 0.5)
+
+[node name="MidCover" type="CSGBox3D" parent="LevelGeometry/Cover" unique_id=-1646674275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 1)
+material_override = ExtResource("1_rpivj")
+use_collision = true
+size = Vector3(3, 1.5, 0.5)
+
+[node name="SideWall" type="CSGBox3D" parent="LevelGeometry/Cover" unique_id=2043267526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.5, 2)
+material_override = ExtResource("1_rpivj")
+use_collision = true
+size = Vector3(0.5, 3, 6)
+
+[node name="CoverCrateA" type="CSGBox3D" parent="LevelGeometry/Cover" unique_id=-1446674273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.75, -1)
+material_override = ExtResource("1_rpivj")
+use_collision = true
+size = Vector3(1.5, 1.5, 1.5)
+
+[node name="CoverCrateB" type="CSGBox3D" parent="LevelGeometry/Cover" unique_id=-1346674272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.75, -6)
+material_override = ExtResource("1_rpivj")
+use_collision = true
+size = Vector3(2, 1.5, 1.5)
+
+[node name="CoverCrateC" type="CSGBox3D" parent="LevelGeometry/Cover" unique_id=-1246674271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.75, 4)
+material_override = ExtResource("1_rpivj")
+use_collision = true
+size = Vector3(1.5, 1.5, 2)
+
+[node name="Elevation" type="Node3D" parent="LevelGeometry" unique_id=-246674261]
+
+[node name="EastLanding" type="CSGBox3D" parent="LevelGeometry/Elevation" unique_id=1853325760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.938578, 2.5024269, 2)
+material_override = ExtResource("1_rpivj")
+use_collision = true
+size = Vector3(3, 0.15, 3.5)
+
+[node name="EastRamp" type="CSGBox3D" parent="LevelGeometry/Elevation" unique_id=-46674259]
+transform = Transform3D(0.747, -0.665, 0, 0.665, 0.747, 0, 0, 0, 1, 6.375, 1.5, 2)
+material_override = SubResource("StandardMaterial3D_ramp")
+use_collision = true
+size = Vector3(3.01, 0.2, 3.5)
+
+[node name="RampPad" type="CSGBox3D" parent="LevelGeometry/Elevation" unique_id=1353325755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 0.51, 2)
+material_override = SubResource("StandardMaterial3D_ramp")
+size = Vector3(2, 0.02, 2.5)
+
+[node name="WestStairs" type="Node3D" parent="LevelGeometry/Elevation" unique_id=53325742]
+
+[node name="StairCollision" type="CSGBox3D" parent="LevelGeometry/Elevation/WestStairs" unique_id=1753325759]
+transform = Transform3D(1, 0, 0, 0, 0.905, 0.425, 0, -0.425, 0.905, -9, 1.5, 8.625)
+visible = false
+use_collision = true
+size = Vector3(3.5, 0.2, 4.69)
+
+[node name="Step01" type="CSGBox3D" parent="LevelGeometry/Elevation/WestStairs" unique_id=153325743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.6, 6.72)
+material_override = SubResource("StandardMaterial3D_stairs")
+size = Vector3(3, 0.2, 0.38)
+
+[node name="Step02" type="CSGBox3D" parent="LevelGeometry/Elevation/WestStairs" unique_id=253325744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.8, 7.15)
+material_override = SubResource("StandardMaterial3D_stairs")
+size = Vector3(3, 0.2, 0.38)
+
+[node name="Step03" type="CSGBox3D" parent="LevelGeometry/Elevation/WestStairs" unique_id=353325745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1, 7.58)
+material_override = SubResource("StandardMaterial3D_stairs")
+size = Vector3(3, 0.2, 0.38)
+
+[node name="Step04" type="CSGBox3D" parent="LevelGeometry/Elevation/WestStairs" unique_id=453325746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.2, 8.01)
+material_override = SubResource("StandardMaterial3D_stairs")
+size = Vector3(3, 0.2, 0.38)
+
+[node name="Step05" type="CSGBox3D" parent="LevelGeometry/Elevation/WestStairs" unique_id=553325747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.4, 8.44)
+material_override = SubResource("StandardMaterial3D_stairs")
+size = Vector3(3, 0.2, 0.38)
+
+[node name="Step06" type="CSGBox3D" parent="LevelGeometry/Elevation/WestStairs" unique_id=653325748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.6, 8.87)
+material_override = SubResource("StandardMaterial3D_stairs")
+size = Vector3(3, 0.2, 0.38)
+
+[node name="Step07" type="CSGBox3D" parent="LevelGeometry/Elevation/WestStairs" unique_id=753325749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.8, 9.3)
+material_override = SubResource("StandardMaterial3D_stairs")
+size = Vector3(3, 0.2, 0.38)
+
+[node name="Step08" type="CSGBox3D" parent="LevelGeometry/Elevation/WestStairs" unique_id=853325750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 2, 9.73)
+material_override = SubResource("StandardMaterial3D_stairs")
+size = Vector3(3, 0.2, 0.38)
+
+[node name="Step09" type="CSGBox3D" parent="LevelGeometry/Elevation/WestStairs" unique_id=1453325756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 2.2, 10.16)
+material_override = SubResource("StandardMaterial3D_stairs")
+size = Vector3(3, 0.2, 0.38)
+
+[node name="Step10" type="CSGBox3D" parent="LevelGeometry/Elevation/WestStairs" unique_id=1553325757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 2.4, 10.59)
+material_override = SubResource("StandardMaterial3D_stairs")
+size = Vector3(3, 0.2, 0.38)
+
+[node name="StairsPad" type="CSGBox3D" parent="LevelGeometry/Elevation/WestStairs" unique_id=1653325758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.51, 6.5)
+material_override = SubResource("StandardMaterial3D_stairs")
+size = Vector3(3, 0.02, 2)
+
+[node name="WestLanding" type="CSGBox3D" parent="LevelGeometry/Elevation/WestStairs" unique_id=1953325761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 2.425, 10.85)
+material_override = ExtResource("1_rpivj")
+use_collision = true
+size = Vector3(3.5, 0.15, 0.8)
+
+[node name="WestUpperDeck" type="CSGBox3D" parent="LevelGeometry/Elevation" unique_id=953325751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 2.425, 11.55)
+material_override = ExtResource("1_rpivj")
+use_collision = true
+size = Vector3(3.5, 0.15, 1.5)
+
+[node name="TargetAlcove" type="Node3D" parent="LevelGeometry" unique_id=-1146674270]
+
+[node name="AlcoveWallLeft" type="CSGBox3D" parent="LevelGeometry/TargetAlcove" unique_id=-1046674269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.25, -9)
+material_override = ExtResource("1_rpivj")
+use_collision = true
+size = Vector3(0.5, 2.5, 4)
+
+[node name="AlcoveWallRight" type="CSGBox3D" parent="LevelGeometry/TargetAlcove" unique_id=-946674268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.25, -9)
+material_override = ExtResource("1_rpivj")
+use_collision = true
+size = Vector3(0.5, 2.5, 4)
+
+[node name="Markers" type="Node3D" parent="LevelGeometry" unique_id=-846674267]
+
+[node name="SpawnLabel" type="Label3D" parent="LevelGeometry/Markers" unique_id=-746674266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 9)
+text = "SPAWN"
+font_size = 48
+outline_size = 8
+
+[node name="TargetLabel" type="Label3D" parent="LevelGeometry/Markers" unique_id=-646674265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -9.5)
+text = "TARGET"
+font_size = 48
+outline_size = 8
+
+[node name="RampLabel" type="Label3D" parent="LevelGeometry/Markers" unique_id=1053325752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 2.8, 3.5)
+text = "RAMP"
+font_size = 40
+outline_size = 8
+
+[node name="StairsLabel" type="Label3D" parent="LevelGeometry/Markers" unique_id=1153325753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 2.8, 8)
+text = "STAIRS"
+font_size = 40
+outline_size = 8
+
+[node name="LookoutLabel" type="Label3D" parent="LevelGeometry/Markers" unique_id=1253325754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3, 2)
+text = "LOOKOUT"
+font_size = 36
+outline_size = 8
+
+[node name="VisibilityZones" type="Node3D" parent="LevelGeometry" unique_id=1353325755]
+
+[node name="DarkCover" type="Area3D" parent="LevelGeometry/VisibilityZones" groups=["visibility_zones"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, -3)
+collision_layer = 0
+collision_mask = 1
+monitoring = true
+script = ExtResource("7_viszone")
+zone_type = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/VisibilityZones/DarkCover"]
+shape = SubResource("BoxShape3D_dark")
+
+[node name="DebugMesh" type="MeshInstance3D" parent="LevelGeometry/VisibilityZones/DarkCover"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.45, 0)
+mesh = SubResource("BoxMesh_dark")
+surface_material_override/0 = SubResource("StandardMaterial3D_darkzone")
+
+[node name="BrightSpawn" type="Area3D" parent="LevelGeometry/VisibilityZones" groups=["visibility_zones"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 8)
+collision_layer = 0
+collision_mask = 1
+monitoring = true
+script = ExtResource("7_viszone")
+zone_type = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/VisibilityZones/BrightSpawn"]
+shape = SubResource("BoxShape3D_bright_spawn")
+
+[node name="DebugMesh" type="MeshInstance3D" parent="LevelGeometry/VisibilityZones/BrightSpawn"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.45, 0)
+mesh = SubResource("BoxMesh_bright_spawn")
+surface_material_override/0 = SubResource("StandardMaterial3D_brightzone")
+
+[node name="BrightLookout" type="Area3D" parent="LevelGeometry/VisibilityZones" groups=["visibility_zones"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 2.5, 2)
+collision_layer = 0
+collision_mask = 1
+monitoring = true
+script = ExtResource("7_viszone")
+zone_type = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/VisibilityZones/BrightLookout"]
+shape = SubResource("BoxShape3D_bright_lookout")
+
+[node name="DebugMesh" type="MeshInstance3D" parent="LevelGeometry/VisibilityZones/BrightLookout"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.45, 0)
+mesh = SubResource("BoxMesh_bright_lookout")
+surface_material_override/0 = SubResource("StandardMaterial3D_brightzone")
+
+[node name="Lights" type="Node3D" parent="LevelGeometry" unique_id=1453325756]
+
+[node name="TorchCorridor" parent="LevelGeometry/Lights" instance=ExtResource("8_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -1)
+
+[node name="TorchTarget" parent="LevelGeometry/Lights" instance=ExtResource("8_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -8)
+
+[node name="TorchWest" parent="LevelGeometry/Lights" instance=ExtResource("8_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 6.5)
+
+[node name="Actors" type="Node3D" parent="." unique_id=-546674264]
+
+[node name="Player" parent="Actors" unique_id=1864167069 instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 6)
+walk_speed = 4.5
+sprint_multiplier = 1.5
+base_fov = 70.0
+sprint_fov = 80.0
+crouch_eye_height = 1.25
+crouch_duration = 0.25
+
+[node name="GuardA" parent="Actors" unique_id=387213753 instance=ExtResource("3_guard")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, -2)
+
+[node name="GuardRoaming" parent="Actors/GuardA" index="4"]
+show_state_label = true
+
+[node name="GuardB" parent="Actors" unique_id=578154294 instance=ExtResource("3_guard")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1, 1)
+
+[node name="GuardRoaming" parent="Actors/GuardB" index="4"]
+show_state_label = true
+
+[node name="GuardC" parent="Actors" unique_id=-446674263 instance=ExtResource("3_guard")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1, 8)
+
+[node name="GuardRoaming" parent="Actors/GuardC" index="4"]
+show_state_label = true
+
+[node name="GuardZones" type="Node3D" parent="Actors" unique_id=-346674262]
+
+[node name="ZoneA" parent="Actors/GuardZones" unique_id=5593307 instance=ExtResource("6_zone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, -2)
+
+[node name="Interest01" type="Marker3D" parent="Actors/GuardZones/ZoneA" unique_id=1678821774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -4)
+
+[node name="Interest02" type="Marker3D" parent="Actors/GuardZones/ZoneA" unique_id=289962540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+
+[node name="Interest03" type="Marker3D" parent="Actors/GuardZones/ZoneA" unique_id=128026338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+
+[node name="ZoneB" parent="Actors/GuardZones" unique_id=2005570491 instance=ExtResource("6_zone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1, 1)
+half_extents = Vector3(5, 0, 5)
+
+[node name="Interest01" type="Marker3D" parent="Actors/GuardZones/ZoneB" unique_id=1320450317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 1)
+
+[node name="Interest02" type="Marker3D" parent="Actors/GuardZones/ZoneB" unique_id=1221916220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 3)
+
+[node name="Interest03" type="Marker3D" parent="Actors/GuardZones/ZoneB" unique_id=553044563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 1)
+
+[node name="Interest04" type="Marker3D" parent="Actors/GuardZones/ZoneB" unique_id=1565215684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 1)
+
+[node name="ZoneC" parent="Actors/GuardZones" unique_id=1172870549 instance=ExtResource("6_zone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1, 9)
+half_extents = Vector3(4, 0, 4)
+
+[node name="Interest01" type="Marker3D" parent="Actors/GuardZones/ZoneC" unique_id=1681121615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
+
+[node name="Interest02" type="Marker3D" parent="Actors/GuardZones/ZoneC" unique_id=1529597361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 2)
+
+[node name="Interest03" type="Marker3D" parent="Actors/GuardZones/ZoneC" unique_id=88998002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 2.5)
+
+[node name="Interest04" type="Marker3D" parent="Actors/GuardZones/ZoneC" unique_id=1518505621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+
+[node name="Target" parent="Actors" unique_id=140771657 instance=ExtResource("4_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -9)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=125531878]
+
+[node name="DebugHUD" parent="UI" unique_id=566500648 instance=ExtResource("5_hud")]

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BlinkSpell" format=3 uid="uid://dushlq5p3wi13"]
+
+[ext_resource type="Script" uid="uid://dq3a7pvl3n0v1" path="res://scripts/spells/blink_spell.gd" id="1"]
+[ext_resource type="Script" uid="uid://ynga1mnug7g0" path="res://scripts/spells/spell_data.gd" id="2"]
+
+[sub_resource type="Resource" id="SpellData_blink"]
+script = ExtResource("2")
+spell_id = &"blink"
+display_name = "Blink"
+cast_range = 8.0
+cooldown = 5.0
+fp_cost = 20.0
+target_type = 3
+effect_color = Color(0.75, 0.4, 1, 1)
+
+[resource]
+script = ExtResource("1")
+data = SubResource("SpellData_blink")

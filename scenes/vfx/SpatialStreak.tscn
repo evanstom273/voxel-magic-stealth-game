@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://vfx_spatial_streak"]
+
+[ext_resource type="Script" path="res://scripts/vfx/spatial_streak.gd" id="1_streak"]
+
+[node name="SpatialStreak" type="Node3D"]
+script = ExtResource("1_streak")

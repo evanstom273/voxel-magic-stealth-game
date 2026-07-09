@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3 uid="uid://dipitdqpsp58s"]
+
+[ext_resource type="Script" path="res://scripts/ui/radar_display.gd" id="1_radar"]
+
+[node name="RadarDisplay" type="Control"]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -224.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = 216.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("1_radar")
+blip_size = 5.5

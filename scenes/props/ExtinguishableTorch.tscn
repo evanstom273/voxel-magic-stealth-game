@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/props/extinguishable_light.gd" id="1_torch"]
+[ext_resource type="Material" path="res://prototype_textures/materials/black_material.tres" id="2_mat"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_post"]
+top_radius = 0.08
+bottom_radius = 0.1
+height = 1.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flame"]
+albedo_color = Color(0.95, 0.65, 0.2, 1)
+emission_enabled = true
+emission = Color(1, 0.7, 0.25, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_flame"]
+radius = 0.18
+height = 0.36
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_torch"]
+radius = 0.22
+height = 1.5
+
+[node name="ExtinguishableTorch" type="Node3D"]
+script = ExtResource("1_torch")
+
+[node name="TorchBody" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TorchBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_torch")
+
+[node name="Post" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("CylinderMesh_post")
+surface_material_override/0 = ExtResource("2_mat")
+
+[node name="FlameMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+mesh = SubResource("SphereMesh_flame")
+surface_material_override/0 = SubResource("StandardMaterial3D_flame")
+
+[node name="TorchLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+light_color = Color(1, 0.82, 0.45, 1)
+light_energy = 1.8
+omni_range = 7.0
+shadow_enabled = true

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dyireg81th4tg"]
+
+[ext_resource type="Script" path="res://scripts/actors/guards/guard_zone.gd" id="1_zone"]
+
+[node name="GuardZone" type="Node3D"]
+script = ExtResource("1_zone")
+half_extents = Vector3(3, 0, 3)

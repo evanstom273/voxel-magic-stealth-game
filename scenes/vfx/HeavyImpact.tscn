@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://vfx_heavy_impact"]
+
+[ext_resource type="Script" path="res://scripts/vfx/heavy_impact.gd" id="1_heavy"]
+
+[node name="HeavyImpact" type="Node3D"]
+script = ExtResource("1_heavy")

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ExtinguishSpell" format=3 uid="uid://dsyja27ll2emm"]
+
+[ext_resource type="Script" uid="uid://x87v8dukkp21" path="res://scripts/spells/extinguish_spell.gd" id="1"]
+[ext_resource type="Script" uid="uid://ynga1mnug7g0" path="res://scripts/spells/spell_data.gd" id="2"]
+
+[sub_resource type="Resource" id="SpellData_extinguish"]
+script = ExtResource("2")
+spell_id = &"extinguish"
+display_name = "Extinguish"
+cooldown = 2.5
+target_type = 1
+effect_color = Color(0.35, 0.45, 0.7, 1)
+
+[resource]
+script = ExtResource("1")
+data = SubResource("SpellData_extinguish")

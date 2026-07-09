@@ -1,0 +1,15 @@
+[gd_scene load_steps=6 format=3 uid="uid://weaponplaceholder01"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_weapon"]
+size = Vector3(0.5, 0.08, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_weapon"]
+albedo_color = Color(0.35, 0.35, 0.4, 1)
+metallic = 0.6
+roughness = 0.35
+
+[node name="WeaponPlaceholder" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_weapon")
+surface_material_override/0 = SubResource("StandardMaterial3D_weapon")

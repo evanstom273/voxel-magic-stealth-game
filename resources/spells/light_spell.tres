@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LightSpell" format=3 uid="uid://borvc61ee46ef"]
+
+[ext_resource type="Script" uid="uid://025260yjxsbv" path="res://scripts/spells/light_spell.gd" id="1"]
+[ext_resource type="Script" uid="uid://ynga1mnug7g0" path="res://scripts/spells/spell_data.gd" id="2"]
+
+[sub_resource type="Resource" id="SpellData_light"]
+script = ExtResource("2")
+spell_id = &"light"
+display_name = "Lumos"
+cast_range = 0.0
+cooldown = 0.5
+fp_cost = 6.0
+target_type = 2
+effect_color = Color(1, 0.95, 0.72, 1)
+
+[resource]
+script = ExtResource("1")
+data = SubResource("SpellData_light")

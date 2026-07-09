@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://vfx_particle_status"]
+
+[ext_resource type="Script" path="res://scripts/vfx/particle_status.gd" id="1_status"]
+
+[node name="ParticleStatus" type="Node3D"]
+script = ExtResource("1_status")
